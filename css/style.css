@@ -1,0 +1,153 @@
+/* --- ESTILOS GLOBAIS E FONTES --- */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* Importa uma fonte mais bonita do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* Reseta as configurações padrão do navegador */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* Usa a nova fonte */
+    background-color: #121212; /* Cor de fundo escura, quase preta */
+    color: #FFFFFF; /* Cor do texto principal: branco */
+    line-height: 1.6;
+}
+
+/* --- CABEÇALHO --- */
+header {
+    background-color: #1F1F1F;
+    padding: 1.5rem 0; /* Aumentei um pouco o padding para o novo título respirar melhor */
+    text-align: center;
+    border-bottom: 2px solid #E50914; /* Trocamos o azul pelo vermelho Netflix */
+}
+
+/* ADICIONE ESTA NOVA REGRA PARA O TÍTULO PRINCIPAL */
+header h1 {
+    font-family: 'Bebas Neue', sans-serif; /* Aplica a nova fonte cinematográfica */
+    font-size: 3.5rem; /* Aumenta o tamanho da fonte para mais impacto */
+    color: #E50914; /* O vermelho OFICIAL da Netflix */
+    text-transform: uppercase; /* Deixa o texto todo em maiúsculas, como o logo */
+    letter-spacing: 2px; /* Adiciona um pequeno espaçamento entre as letras */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Uma sombra sutil para dar profundidade */
+}
+
+
+/* --- CONTEÚDO PRINCIPAL --- */
+main {
+    max-width: 960px; /* Define uma largura máxima para o conteúdo não ficar muito esticado em telas grandes */
+    margin: 2rem auto; /* Centraliza o conteúdo principal e dá um espaço no topo/baixo */
+    padding: 0 20px; /* Garante um respiro nas laterais */
+}
+
+/* --- SEÇÃO DE BUSCA --- */
+#search-section {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+#search-section h2 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 400; /* Deixamos a fonte mais leve para contrastar com o título principal */
+    color: #E0E0E0; /* Um branco um pouco menos intenso, mais suave */
+}
+
+#search-form {
+    display: flex; /* Alinha o campo de busca e o botão lado a lado */
+    justify-content: center; /* Centraliza o formulário */
+    gap: 10px; /* Adiciona um pequeno espaço entre o campo e o botão */
+}
+
+#search-input {
+    width: 60%;
+    padding: 12px;
+    font-size: 1rem;
+    border: 2px solid #333;
+    border-radius: 5px;
+    background-color: #1F1F1F;
+    color: #FFFFFF;
+    outline: none; /* Remove a borda que aparece ao clicar */
+    transition: border-color 0.3s ease;
+}
+
+/* Efeito visual quando o usuário clica no campo de busca */
+#search-input:focus {
+    border-color: var(--cor-primaria, #007BFF); /* Usa a mesma cor azul da borda do header */
+}
+
+#search-form button {
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 600; /* Fonte um pouco mais grossa */
+    background-color: #007BFF;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer; /* Muda o cursor para uma "mãozinha" */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.3s ease;
+}
+
+/* Efeito visual quando o mouse passa por cima do botão */
+#search-form button:hover {
+    background-color: #0056b3; /* Um azul um pouco mais escuro */
+}
+
+/* --- SEÇÃO DE RESULTADOS --- */
+
+/* A grade onde os cards dos filmes aparecerão */
+#results-container {
+    display: grid;
+    /* Cria colunas responsivas: ele tenta criar colunas de no mínimo 200px
+       e preenche o espaço disponível, se ajustando automaticamente. */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px; /* Espaçamento entre os cards */
+}
+
+/* O "molde" para o card de cada filme que será criado pelo JavaScript */
+.movie-card {
+    background-color: #1F1F1F;
+    border-radius: 8px;
+    overflow: hidden; /* Garante que a imagem não "vaze" para fora das bordas arredondadas */
+    text-align: center;
+    padding-bottom: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.movie-card:hover {
+    transform: scale(1.05); /* Aumenta levemente o tamanho do card */
+    box-shadow: 0 8px 16px rgba(0, 123, 255, 0.2); /* Adiciona uma sombra azulada */
+}
+
+/* Estilo para o pôster do filme */
+.movie-card img {
+    width: 100%; /* Faz a imagem ocupar toda a largura do card */
+    height: 300px; /* Altura fixa para todos os pôsteres */
+    object-fit: cover; /* Garante que a imagem cubra o espaço sem distorcer */
+}
+
+.movie-card h3 {
+    font-size: 1rem;
+    padding: 10px 5px;
+}
+
+.movie-card p {
+    color: #aaa; /* Uma cor cinza clara para o ano */
+}
+
+/* Estilo para mensagens de erro ou de "nenhum resultado" */
+.error-message {
+    color: #ff4d4d; /* Vermelho para indicar erro */
+    font-size: 1.2rem;
+    text-align: center;
+}
