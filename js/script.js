@@ -37,33 +37,56 @@ async function searchMovies(query) {
 }
 
 
-// --- PASSO 3: FUNÇÃO PARA EXIBIR OS FILMES NA TELA ---
+// --- PASSO 3: FUNÇÃO PARA EXIBIR OS FILMES NA TELA (VERSÃO MELHORADA) ---
 
 function displayMovies(movies) {
-    // Primeiro, limpamos quaisquer resultados anteriores que estavam no container.
+    // Primeiro, limpamos quaisquer resultados anteriores.
     resultsContainer.innerHTML = '';
 
-    // 'forEach' é um loop que passa por cada item da lista de filmes.
-    movies.forEach(movie => {
-        // Para cada filme, criamos uma nova 'div' na memória.
-        const movieCard = document.createElement('div');
-        movieCard.classList.add('movie-card'); // Adicionamos a classe CSS que estiliza o card.
+    // 'forEach' passa por cada filme da lista inicial.
+    movies.forEach(async movie => { // Adicionamos 'async' aqui para poder usar 'await' dentro do loop!
 
-        // Lidamos com o caso de um filme não ter pôster.
-        const poster = movie.Poster === 'N/A' ? 'https://via.placeholder.com/200x300?text=No+Image' : movie.Poster;
+        // --- INÍCIO DA NOVA LÓGICA ---
+        // Para cada filme, vamos fazer uma nova busca usando seu ID para pegar os detalhes.
+        const detailsUrl = `https://www.omdbapi.com/?i=${movie.imdbID}&apikey=${apiKey}`;
+        try {
+            const detailsResponse = await fetch(detailsUrl);
+            const movieDetails = await detailsResponse.json();
+            // Agora temos os detalhes completos, incluindo a nota, em 'movieDetails'.
 
-        // Criamos o conteúdo HTML interno do card usando template literals (crases ``).
-        movieCard.innerHTML = `
-            <img src="${poster}" alt="Pôster de ${movie.Title}">
-            <h3>${movie.Title}</h3>
-            <p>${movie.Year}</p>
-        `;
+            // --- FIM DA NOVA LÓGICA ---
 
-        // Finalmente, adicionamos o card recém-criado como um "filho" do nosso container de resultados.
-        resultsContainer.appendChild(movieCard);
+
+            // Para cada filme, criamos a 'div' do card.
+            const movieCard = document.createElement('div');
+            movieCard.classList.add('movie-card');
+
+            // Lidamos com o pôster ausente.
+            const poster = movie.Poster === 'N/A' ? 'https://via.placeholder.com/200x300?text=No+Image' : movie.Poster;
+
+            // Verificamos se a nota existe e não é 'N/A'.
+            const rating = movieDetails.imdbRating && movieDetails.imdbRating !== 'N/A' 
+                ? `<div class="rating-badge"><i class="fas fa-star"></i> ${movieDetails.imdbRating}</div>` 
+                : ''; // Se não houver nota, a variável 'rating' fica vazia.
+
+            // Criamos o conteúdo HTML do card, agora incluindo a nota (se existir).
+            movieCard.innerHTML = `
+                ${rating} 
+                <img src="${poster}" alt="Pôster de ${movie.Title}">
+                <h3>${movie.Title}</h3>
+                <p>${movie.Year}</p>
+            `;
+            // A variável ${rating} vai inserir o nosso 'crachá' com a nota no topo do card.
+
+            // Adicionamos o card completo ao container.
+            resultsContainer.appendChild(movieCard);
+
+        } catch (error) {
+            // Se a busca por detalhes de UM filme falhar, podemos registrar o erro sem quebrar a aplicação.
+            console.error("Não foi possível buscar detalhes para o filme:", movie.Title);
+        }
     });
 }
-
 
 // --- PASSO 4: FUNÇÃO PARA EXIBIR MENSAGENS DE ERRO ---
 

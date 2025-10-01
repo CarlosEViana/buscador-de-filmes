@@ -122,7 +122,23 @@ main {
     text-align: center;
     padding-bottom: 15px;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
 }
+.rating-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #ffc107;
+    color: #121212;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
 
 .movie-card:hover {
     transform: scale(1.05); /* Aumenta levemente o tamanho do card */
